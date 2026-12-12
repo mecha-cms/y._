@@ -1,4 +1,4 @@
-\* Layout for [Mecha](https://github.com/mecha-cms/mecha)
+🪄 Layout for [Mecha](https://github.com/mecha-cms/mecha)
 =========================================================
 
 ![Code Size](https://img.shields.io/github/languages/code-size/mecha-cms/y._?color=%23444&style=for-the-badge)
@@ -58,7 +58,7 @@ There are two ways to load a different layout than the one specified in the stat
 
 Create a mechanism that sets a cookie with a `layout.use` key. The value of the key will be used as the selected layout:
 
-~~~ php
+~~~ phtml
 <?php
 
 if ('POST' === $_SERVER['REQUEST_METHOD']) {
@@ -70,6 +70,9 @@ if ('POST' === $_SERVER['REQUEST_METHOD']) {
 <form method="post">
   <p role="group">
     <select name="use">
+      <option value="">
+        (reset)
+      </option>
       <option value="layout-3">
         Layout 3
       </option>
