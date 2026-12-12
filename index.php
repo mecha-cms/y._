@@ -1,4 +1,4 @@
-<?php namespace y\boot;
+<?php namespace y\_;
 
 if (\is_string(\State::get('x.layout.use'))) {
     return;
