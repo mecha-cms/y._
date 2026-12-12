@@ -53,7 +53,9 @@ return [
 ];
 ~~~
 
-There are two ways to load a different layout than the one specified in the state file:
+### Methods
+
+There are two methods to load a different layout than the one specified in the state file:
 
 #### Via Cookie
 
