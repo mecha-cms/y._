@@ -11,14 +11,14 @@ if ($part = \x\page\part($path = \trim($link->path ?? $state->home ?? 'index', '
 $at = '{#,}' . \strtr($path, ['/' => '/{#,}']);
 $page = new \Page(\exist(\LOT . \D . 'page' . \D . $at . '.{' . \x\page\x() . '}', 1) ?: []);
 
-if (!\is_string($use = $page->layout['use'] ?? \cookie('layout.use') ?? $state->y->_->use ?? 0)) {
-    foreach (glob(__DIR__ . \D . '..' . \D . '*' . \D . '.index.php', GLOB_NOSORT) as $f) {
+if (!\is_string($use = $page->layout['use'] ?? \cookie('layout.use') ?? $state->y->_->use ?? 0) || "" === $use) {
+    foreach (\glob(\dirname(__DIR__) . \D . '*' . \D . '.index.php', \GLOB_NOSORT) as $f) {
         $use = \basename(\dirname($f));
         break;
     }
 }
 
-\State::set('x.layout.use', $use);
+\State::set('x.layout.use', $use = \basename($use));
 
 if (\is_file($state = __DIR__ . \D . '..' . \D . $use . \D . 'state.php')) {
     \State::set('y.' . \strtr($use, ['.' => "\\."]), require $state);
